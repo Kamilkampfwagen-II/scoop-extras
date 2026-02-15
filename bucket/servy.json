@@ -5,11 +5,14 @@
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/aelassas/servy/releases/download/v6.7/servy-6.7-x64-installer.exe",
-            "hash": "ffc3fa3bf12b7f0e723c3692c10ea0ab5e5d29a46676d672a49583ade6ccf173"
+            "url": "https://github.com/aelassas/servy/releases/download/v6.7/servy-6.7-x64-portable.7z",
+            "hash": "0f612031dfcb0fd16711a68fe75a36e4fb3ed6975f0d363161f76e378104d101"
         }
     },
-    "innosetup": true,
+    "pre_install": [
+        "Move-Item \"$dir\\servy-$version-x64-portable\\*\" $dir",
+        "Remove-Item \"$dir\\servy-$version-x64-portable\""
+    ],
     "bin": "servy-cli.exe",
     "shortcuts": [
         [
@@ -27,7 +30,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/aelassas/servy/releases/download/v$version/servy-$version-x64-installer.exe"
+                "url": "https://github.com/aelassas/servy/releases/download/v$version/servy-$version-x64-portable.7z"
             }
         }
     }
